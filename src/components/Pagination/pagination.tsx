@@ -1,6 +1,6 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/utils/shad-cn";
+import { ArrowLeft } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Button } from "../ui/button";
 
 interface PaginationProps {
   currentPage: number;
@@ -8,18 +8,26 @@ interface PaginationProps {
   onPageChange: (page: number) => void;
 }
 
-export function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
-  const getVisiblePages = () => {
+export function Pagination({
+  currentPage,
+  totalPages,
+  onPageChange,
+}: PaginationProps) {
+  const getPageNumbers = () => {
     const delta = 2;
     const range = [];
     const rangeWithDots = [];
 
-    for (let i = Math.max(2, currentPage - delta); i <= Math.min(totalPages - 1, currentPage + delta); i++) {
+    for (
+      let i = Math.max(2, currentPage - delta);
+      i <= Math.min(totalPages - 1, currentPage + delta);
+      i++
+    ) {
       range.push(i);
     }
 
     if (currentPage - delta > 2) {
-      rangeWithDots.push(1, '...');
+      rangeWithDots.push(1, "...");
     } else {
       rangeWithDots.push(1);
     }
@@ -27,56 +35,48 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
     rangeWithDots.push(...range);
 
     if (currentPage + delta < totalPages - 1) {
-      rangeWithDots.push('...', totalPages);
-    } else {
+      rangeWithDots.push("...", totalPages);
+    } else if (totalPages > 1) {
       rangeWithDots.push(totalPages);
     }
 
     return rangeWithDots;
   };
 
-  if (totalPages <= 1) return null;
-
   return (
-    <div className="flex items-center justify-center gap-2">
+    <div className="flex justify-center gap-3 mt-auto mb-4">
       <Button
-        variant="outline"
+        className="bg-purple-dark-900 border-purple-dark-900 text-white hover:bg-purple-dark-900/90"
         size="sm"
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="flex items-center gap-1"
       >
-        <ChevronLeft className="w-4 h-4" />
-        Anterior
+        <ArrowLeft stroke={currentPage === 1 ? "#eae6fdb6" : "#FFF"} />
       </Button>
 
-      <div className="flex items-center gap-1">
-        {getVisiblePages().map((page, index) => (
-          <Button
-            key={index}
-            variant={page === currentPage ? "default" : "outline"}
-            size="sm"
-            onClick={() => typeof page === 'number' && onPageChange(page)}
-            disabled={typeof page !== 'number'}
-            className={cn(
-              "w-8 h-8 p-0",
-              typeof page !== 'number' && "cursor-default hover:bg-transparent"
-            )}
-          >
-            {page}
-          </Button>
-        ))}
-      </div>
+      {getPageNumbers().map((pageNumber, index) => (
+        <Button
+          key={index}
+          className="bg-purple-dark-900 border-purple-dark-900 text-white hover:bg-purple-dark-900/90"
+          size="sm"
+          disabled={pageNumber === currentPage}
+          onClick={() =>
+            typeof pageNumber === "number" ? onPageChange(pageNumber) : null
+          }
+        >
+          {pageNumber}
+        </Button>
+      ))}
 
       <Button
-        variant="outline"
+        className="bg-purple-dark-900 border-purple-dark-900 text-white hover:bg-purple-dark-900/90"
         size="sm"
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="flex items-center gap-1"
       >
-        Próximo
-        <ChevronRight className="w-4 h-4" />
+        <ArrowRight
+          stroke={currentPage === totalPages ? "#eae6fdb6" : "#FFF"}
+        />
       </Button>
     </div>
   );

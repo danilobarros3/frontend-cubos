@@ -19,14 +19,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { durationOptions, languageOptions } from "@/utils/movie-options";
 
 interface MovieFilterDto {
   page?: number;
-  limit?: number;
+  pageSize?: number;
   title?: string;
   genre?: string;
-  year?: number;
+  originalLanguage?: string;
+  vote?: number;
   releaseDate?: string;
+  duration?: number;
+  startDate?: string;
+  endDate?: string;
 }
 
 interface FiltersModalProps {
@@ -46,26 +51,44 @@ export function FiltersModal({
   const [selectedGenre, setSelectedGenre] = useState<string | undefined>(
     filters.genre
   );
+  const [selectedDuration, setSelectedDuration] = useState<number | undefined>(
+    filters.duration
+  );
+  const [selectedLanguage, setSelectedLanguage] = useState<string | undefined>(
+    filters.originalLanguage
+  );
 
   const handleApply = () => {
     const filtersToApply = {
       ...filters,
       genre: selectedGenre || undefined,
+      duration: selectedDuration || undefined,
+      originalLanguage: selectedLanguage || undefined,
     };
     onApplyFilters(filtersToApply);
     onOpenChange(false);
   };
 
   const handleReset = () => {
-    const resetFilters = { page: 1, limit: 10 };
+    const resetFilters = { page: 1, pageSize: 10 };
     setFilters(resetFilters);
     setSelectedGenre(undefined);
+    setSelectedDuration(undefined);
+    setSelectedLanguage(undefined);
     onApplyFilters(resetFilters);
     onOpenChange(false);
   };
 
   const handleGenreChange = (genre: string) => {
     setSelectedGenre(genre);
+  };
+
+  const handleDurationChange = (duration: string) => {
+    setSelectedDuration(duration ? parseInt(duration, 10) : undefined);
+  };
+
+  const handleLanguageChange = (language: string) => {
+    setSelectedLanguage(language);
   };
 
   return (
@@ -103,11 +126,70 @@ export function FiltersModal({
           </div>
 
           <div className="grid gap-2">
+            <Label htmlFor="duration">Duração</Label>
+            <Select
+              onValueChange={handleDurationChange}
+              value={selectedDuration?.toString() || ""}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Selecione uma duração" />
+              </SelectTrigger>
+              <SelectContent>
+                {durationOptions?.map((option: { value: string; label: string }) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="grid gap-2">
+            <Label htmlFor="originalLanguage">Idioma Original</Label>
+            <Select
+              onValueChange={handleLanguageChange}
+              value={selectedLanguage || ""}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Selecione um idioma" />
+              </SelectTrigger>
+              <SelectContent>
+                {languageOptions?.map((option: { value: string; label: string }) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="grid gap-2">
+            <Label htmlFor="vote">Avaliação (0-10)</Label>
+            <Input
+              id="vote"
+              type="number"
+              min="0"
+              max="10"
+              step="0.1"
+              placeholder="Ex: 7.5"
+              value={filters.vote || ""}
+              className="bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900"
+              onChange={(e) =>
+                setFilters({
+                  ...filters,
+                  vote: e.target.value ? parseFloat(e.target.value) : undefined,
+                })
+              }
+            />
+          </div>
+
+          <div className="grid gap-2">
             <Label htmlFor="releaseDate">Data de Lançamento</Label>
             <Input
               id="releaseDate"
               type="date"
               value={filters.releaseDate || ""}
+              className="bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900"
               onChange={(e) =>
                 setFilters({
                   ...filters,
@@ -118,16 +200,32 @@ export function FiltersModal({
           </div>
 
           <div className="grid gap-2">
-            <Label htmlFor="year">Ano (alternativo)</Label>
+            <Label htmlFor="startDate">Data de Início</Label>
             <Input
-              id="year"
-              type="number"
-              placeholder="Ex: 2023"
-              value={filters.year || ""}
+              id="startDate"
+              type="date"
+              value={filters.startDate || ""}
+              className="bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900"
               onChange={(e) =>
                 setFilters({
                   ...filters,
-                  year: e.target.value ? parseInt(e.target.value) : undefined,
+                  startDate: e.target.value || undefined,
+                })
+              }
+            />
+          </div>
+
+          <div className="grid gap-2">
+            <Label htmlFor="endDate">Data de Fim</Label>
+            <Input
+              id="endDate"
+              type="date"
+              value={filters.endDate || ""}
+              className="bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900"
+              onChange={(e) =>
+                setFilters({
+                  ...filters,
+                  endDate: e.target.value || undefined,
                 })
               }
             />

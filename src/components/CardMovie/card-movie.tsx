@@ -7,7 +7,10 @@ interface MovieCardProps {
 
 export function MovieCard({ movie }: MovieCardProps) {
   const formatGenres = (genres: string[]) => {
-    return genres.slice(0, 3).map(genre => translateGenre(genre)).join(", ");
+    return genres
+      .slice(0, 3)
+      .map((genre) => translateGenre(genre))
+      .join(", ");
   };
 
   return (
@@ -30,17 +33,19 @@ export function MovieCard({ movie }: MovieCardProps) {
               <span className="text-yellow-400 font-bold text-xl lg:text-3xl">
                 {movie.vote.toLocaleString()}
               </span>
-              <div className="text-white text-xs lg:text-sm font-normal">votos</div>
+              <div className="text-white text-xs lg:text-sm font-normal">
+                votos
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 p-3 lg:p-4 z-20">
-        <h3 className="text-white font-bold text-xs lg:text-sm mb-1 leading-tight">
+        <h3 className="text-white font-bold text-xs lg:text-sm mb-1 leading-tight transform translate-y-5 group-hover:translate-y-0 transition-transform duration-300">
           {movie.title.toUpperCase()}
         </h3>
-        <p className="text-white text-[10px] lg:text-xs opacity-90">
+        <p className="text-white text-[10px] lg:text-xs opacity-0 group-hover:opacity-90 transition-opacity duration-300">
           {formatGenres(movie.genres)}
         </p>
       </div>

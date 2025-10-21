@@ -15,9 +15,12 @@ interface IMovieFilter {
   pageSize?: number;
   title?: string;
   genre?: string;
-  year?: number;
-  genres?: string[];
+  originalLanguage?: string;
+  vote?: number;
   releaseDate?: string;
+  duration?: number;
+  startDate?: string;
+  endDate?: string;
 }
 
 interface MoviesResponse {

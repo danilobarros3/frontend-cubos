@@ -25,6 +25,7 @@ import {
 } from "@/schemas/create-movie.schema";
 import { GENRES } from "@/types/movie-types";
 import { translateGenre } from "@/utils/translate-enums";
+import { durationOptions, languageOptions } from "@/utils/movie-options";
 import type { CreateMovieFormData } from "@/types/movie-types";
 
 interface CreateMovieDrawerProps {
@@ -34,6 +35,8 @@ interface CreateMovieDrawerProps {
 export function CreateMovieDrawer({ onCreateMovie }: CreateMovieDrawerProps) {
   const [open, setOpen] = useState(false);
   const [selectedGenre, setSelectedGenre] = useState<string>("");
+  const [selectedDuration, setSelectedDuration] = useState<string>("");
+  const [selectedLanguage, setSelectedLanguage] = useState<string>("");
 
   const createMovieFormFormik = useFormik({
     initialValues: initialValuesCreateMovie,
@@ -42,11 +45,15 @@ export function CreateMovieDrawer({ onCreateMovie }: CreateMovieDrawerProps) {
       const movieData = {
         ...values,
         genres: selectedGenre ? [selectedGenre] : [],
+        duration: selectedDuration ? parseInt(selectedDuration, 10) : values.duration,
+        originalLanguage: selectedLanguage || values.originalLanguage,
       };
 
       onCreateMovie?.(movieData);
       createMovieFormFormik.resetForm();
       setSelectedGenre("");
+      setSelectedDuration("");
+      setSelectedLanguage("");
       setOpen(false);
     },
   });
@@ -54,6 +61,16 @@ export function CreateMovieDrawer({ onCreateMovie }: CreateMovieDrawerProps) {
   const handleGenreChange = (genre: string) => {
     setSelectedGenre(genre);
     createMovieFormFormik.setFieldValue("genres", [genre]);
+  };
+
+  const handleDurationChange = (duration: string) => {
+    setSelectedDuration(duration);
+    createMovieFormFormik.setFieldValue("duration", parseInt(duration, 10));
+  };
+
+  const handleLanguageChange = (language: string) => {
+    setSelectedLanguage(language);
+    createMovieFormFormik.setFieldValue("originalLanguage", language);
   };
 
   return (
@@ -130,18 +147,24 @@ export function CreateMovieDrawer({ onCreateMovie }: CreateMovieDrawerProps) {
               </div>
               <div>
                 <Label htmlFor="duration" className="text-white">
-                  Duração (minutos) *
+                  Duração *
                 </Label>
-                <Input
-                  id="duration"
-                  name="duration"
-                  type="number"
-                  min="1"
-                  value={createMovieFormFormik.values.duration}
-                  onChange={createMovieFormFormik.handleChange}
-                  onBlur={createMovieFormFormik.handleBlur}
-                  className="mt-2 bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900"
-                />
+                <Select onValueChange={handleDurationChange} value={selectedDuration}>
+                  <SelectTrigger className="mt-2 bg-mauve-dark-500 border-mauve-dark-600 text-white">
+                    <SelectValue placeholder="Selecione duração" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-mauve-dark-500 border-mauve-dark-600">
+                    {durationOptions?.map((option: { value: string; label: string }) => (
+                      <SelectItem
+                        key={option.value}
+                        value={option.value}
+                        className="text-white hover:bg-mauve-dark-600"
+                      >
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
                 {createMovieFormFormik.touched.duration &&
                   createMovieFormFormik.errors.duration && (
                     <span className="text-red-500 text-sm">
@@ -173,29 +196,31 @@ export function CreateMovieDrawer({ onCreateMovie }: CreateMovieDrawerProps) {
                   )}
               </div>
               <div>
-                <Label htmlFor="originalLanguage" className="text-white">
-                  Idioma Original *
-                </Label>
-                <Input
-                  id="originalLanguage"
-                  name="originalLanguage"
-                  value={createMovieFormFormik.values.originalLanguage}
-                  onChange={createMovieFormFormik.handleChange}
-                  onBlur={createMovieFormFormik.handleBlur}
-                  placeholder="ex: pt-BR, en-US"
-                  className="mt-2 bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900"
-                />
-                {createMovieFormFormik.touched.originalLanguage &&
-                  createMovieFormFormik.errors.originalLanguage && (
-                    <span className="text-red-500 text-sm">
-                      {createMovieFormFormik.errors.originalLanguage}
-                    </span>
-                  )}
-              </div>
+              <Label htmlFor="vote" className="text-white">
+                Avaliação (0-10) *
+              </Label>
+              <Input
+                id="vote"
+                name="vote"
+                type="number"
+                step="0.1"
+                min="0"
+                max="10"
+                value={createMovieFormFormik.values.vote}
+                onChange={createMovieFormFormik.handleChange}
+                onBlur={createMovieFormFormik.handleBlur}
+                className="mt-2 bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900"
+              />
+              {createMovieFormFormik.touched.vote &&
+                createMovieFormFormik.errors.vote && (
+                  <span className="text-red-500 text-sm">
+                    {createMovieFormFormik.errors.vote}
+                  </span>
+                )}
+            </div>
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-white text-lg">Informações Financeiras</h3>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="budget" className="text-white">
@@ -241,30 +266,33 @@ export function CreateMovieDrawer({ onCreateMovie }: CreateMovieDrawerProps) {
                 </div>
               </div>
             </div>
-
-            <div>
-              <Label htmlFor="vote" className="text-white">
-                Avaliação (0-10) *
-              </Label>
-              <Input
-                id="vote"
-                name="vote"
-                type="number"
-                step="0.1"
-                min="0"
-                max="10"
-                value={createMovieFormFormik.values.vote}
-                onChange={createMovieFormFormik.handleChange}
-                onBlur={createMovieFormFormik.handleBlur}
-                className="mt-2 bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900"
-              />
-              {createMovieFormFormik.touched.vote &&
-                createMovieFormFormik.errors.vote && (
-                  <span className="text-red-500 text-sm">
-                    {createMovieFormFormik.errors.vote}
-                  </span>
-                )}
-            </div>
+            <div className="w-full">
+                <Label htmlFor="originalLanguage" className="text-white w-full">
+                  Idioma Original *
+                </Label>
+                <Select onValueChange={handleLanguageChange} value={selectedLanguage}>
+                  <SelectTrigger className="mt-2 bg-mauve-dark-500 border-mauve-dark-600 text-white w-full">
+                    <SelectValue placeholder="Selecione um idioma" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-mauve-dark-500 border-mauve-dark-600">
+                    {languageOptions?.map((option: { value: string; label: string }) => (
+                      <SelectItem
+                        key={option.value}
+                        value={option.value}
+                        className="text-white hover:bg-mauve-dark-600"
+                      >
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {createMovieFormFormik.touched.originalLanguage &&
+                  createMovieFormFormik.errors.originalLanguage && (
+                    <span className="text-red-500 text-sm">
+                      {createMovieFormFormik.errors.originalLanguage}
+                    </span>
+                  )}
+              </div>
 
             <div>
               <Label htmlFor="imageUrl" className="text-white">
@@ -316,12 +344,11 @@ export function CreateMovieDrawer({ onCreateMovie }: CreateMovieDrawerProps) {
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-white text-lg">Categorização</h3>
-              <div>
+              <div className="w-full">
                 <Label className="text-white">Gênero *</Label>
                 <div className="space-y-3 mt-2">
                   <Select onValueChange={handleGenreChange} value={selectedGenre}>
-                    <SelectTrigger className="bg-mauve-dark-500 border-mauve-dark-600 text-white">
+                    <SelectTrigger className="bg-mauve-dark-500 border-mauve-dark-600 text-white w-full">
                       <SelectValue placeholder="Selecione um gênero" />
                     </SelectTrigger>
                     <SelectContent className="bg-mauve-dark-500 border-mauve-dark-600">
