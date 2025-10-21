@@ -1,5 +1,10 @@
 import { AVAILABLE_GENRES } from "@/utils/translate-enums";
 
+export interface User {
+  id: string;
+  name: string;
+}
+
 export interface Movie {
   id?: string;
   title: string;
@@ -17,6 +22,7 @@ export interface Movie {
   userId?: string;
   createdAt?: string;
   updatedAt?: string;
+  user?: User;
 }
 
 export interface CreateMovieFormData {

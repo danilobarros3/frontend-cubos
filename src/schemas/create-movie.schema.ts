@@ -38,6 +38,10 @@ export const createMovieSchema = yup.object().shape({
     .array(yup.string())
     .min(1, "Pelo menos um gênero deve ser selecionado")
     .required("Gêneros são obrigatórios"),
+  trailerUrl: yup
+    .string()
+    .url("URL do trailer deve ser válida")
+    .required("URL do trailer é obrigatória"),
 });
 
 export const initialValuesCreateMovie = {
@@ -52,4 +56,5 @@ export const initialValuesCreateMovie = {
   vote: 0,
   revenue: 0,
   genres: [],
+  trailerUrl: "",
 };

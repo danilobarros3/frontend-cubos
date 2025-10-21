@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useFormik } from "formik";
 import {
   Sheet,
@@ -26,17 +26,50 @@ import {
 import { GENRES } from "@/types/movie-types";
 import { translateGenre } from "@/utils/translate-enums";
 import { durationOptions, languageOptions } from "@/utils/movie-options";
-import type { CreateMovieFormData } from "@/types/movie-types";
+import type { CreateMovieFormData, Movie } from "@/types/movie-types";
 
 interface CreateMovieDrawerProps {
   onCreateMovie?: (movie: CreateMovieFormData) => void;
+  isOpen?: boolean;
+  onClose?: () => void;
+  movie?: Movie;
+  isEdit?: boolean;
 }
 
-export function CreateMovieDrawer({ onCreateMovie }: CreateMovieDrawerProps) {
+export function CreateMovieDrawer({ 
+  onCreateMovie, 
+  isOpen = false, 
+  onClose, 
+  movie, 
+  isEdit = false 
+}: CreateMovieDrawerProps) {
   const [open, setOpen] = useState(false);
   const [selectedGenre, setSelectedGenre] = useState<string>("");
   const [selectedDuration, setSelectedDuration] = useState<string>("");
   const [selectedLanguage, setSelectedLanguage] = useState<string>("");
+
+  useEffect(() => {
+    if (isEdit && movie) {
+      const editValues = {
+        title: movie.title,
+        synopsis: movie.synopsis,
+        imageUrl: movie.imageUrl,
+        trailerUrl: movie.trailerUrl || "",
+        releaseDate: movie.releaseDate,
+        duration: movie.duration,
+        originalLanguage: movie.originalLanguage,
+        budget: movie.budget,
+        revenue: movie.revenue,
+        popularity: movie.popularity,
+        vote: movie.vote,
+        genres: movie.genres || [],
+      };
+      createMovieFormFormik.setValues(editValues as any);
+      setSelectedGenre(movie.genres?.[0] || "");
+      setSelectedDuration(movie.duration.toString());
+      setSelectedLanguage(movie.originalLanguage);
+    }
+  }, [isEdit, movie]);
 
   const createMovieFormFormik = useFormik({
     initialValues: initialValuesCreateMovie,
@@ -55,6 +88,7 @@ export function CreateMovieDrawer({ onCreateMovie }: CreateMovieDrawerProps) {
       setSelectedDuration("");
       setSelectedLanguage("");
       setOpen(false);
+      onClose?.();
     },
   });
 
@@ -74,22 +108,26 @@ export function CreateMovieDrawer({ onCreateMovie }: CreateMovieDrawerProps) {
   };
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger asChild>
-        <button className="bg-purple-dark-900 hover:bg-purple-dark-1000 text-white px-5 py-2.5 rounded-[2px] cursor-pointer w-full md:w-fit">
-          Adicionar Filme
-        </button>
-      </SheetTrigger>
-      <SheetContent className="w-[400px] sm:w-[540px] overflow-y-auto">
-        <SheetHeader className="space-y-4">
+    <Sheet open={isEdit ? isOpen : open} onOpenChange={isEdit ? onClose : setOpen}>
+      {!isEdit && (
+        <SheetTrigger asChild>
+          <button className="bg-purple-dark-900 hover:bg-purple-dark-1000 text-white px-5 py-2.5 rounded-[2px] cursor-pointer w-full md:w-fit">
+            Adicionar Filme
+          </button>
+        </SheetTrigger>
+      )}
+      <SheetContent className="w-full h-full sm:w-[540px] sm:h-auto overflow-y-auto">
+        <SheetHeader className="space-y-3 sm:space-y-4">
           <div className="flex justify-between items-start">
             <div>
-              <SheetTitle className="text-2xl text-white mb-2">
-                Adicionar Filme
+              <SheetTitle className="text-xl sm:text-2xl text-white mb-2">
+                {isEdit ? "Editar Filme" : "Adicionar Filme"}
               </SheetTitle>
-              <SheetDescription className="text-gray-400 mt-2">
-                Adicione um novo filme à sua coleção. Preencha os detalhes do
-                filme que você deseja incluir.
+              <SheetDescription className="text-gray-400 mt-2 text-sm sm:text-base">
+                {isEdit 
+                  ? "Edite os detalhes do filme selecionado."
+                  : "Adicione um novo filme à sua coleção. Preencha os detalhes do filme que você deseja incluir."
+                }
               </SheetDescription>
             </div>
           </div>
@@ -97,7 +135,7 @@ export function CreateMovieDrawer({ onCreateMovie }: CreateMovieDrawerProps) {
 
         <form
           onSubmit={createMovieFormFormik.handleSubmit}
-          className="space-y-6 mt-6"
+          className="space-y-4 sm:space-y-6 mt-4 sm:mt-6"
         >
           <div className="space-y-4">
             <div>
@@ -121,7 +159,7 @@ export function CreateMovieDrawer({ onCreateMovie }: CreateMovieDrawerProps) {
                 )}
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <Label htmlFor="popularity" className="text-white">
                   Popularidade (0-10) *
@@ -174,7 +212,7 @@ export function CreateMovieDrawer({ onCreateMovie }: CreateMovieDrawerProps) {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <Label htmlFor="releaseDate" className="text-white">
                   Data de Lançamento *
@@ -221,7 +259,7 @@ export function CreateMovieDrawer({ onCreateMovie }: CreateMovieDrawerProps) {
             </div>
 
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="budget" className="text-white">
                     Orçamento (USD) *
@@ -317,6 +355,27 @@ export function CreateMovieDrawer({ onCreateMovie }: CreateMovieDrawerProps) {
             </div>
 
             <div>
+              <Label htmlFor="trailerUrl" className="text-white">
+                URL do Trailer *
+              </Label>
+              <Input
+                id="trailerUrl"
+                name="trailerUrl"
+                type="url"
+                value={createMovieFormFormik.values.trailerUrl || ""}
+                onChange={createMovieFormFormik.handleChange}
+                onBlur={createMovieFormFormik.handleBlur}
+                placeholder="https://youtube.com/trailer."
+                className="mt-2 bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900"
+              />
+              {createMovieFormFormik.touched.trailerUrl &&
+                createMovieFormFormik.errors.trailerUrl && (
+                  <span className="text-red-500 text-sm">
+                    {createMovieFormFormik.errors.trailerUrl}
+                  </span>
+                )}
+            </div>
+            <div>
               <Label htmlFor="synopsis" className="text-white">
                 Sinopse *
               </Label>
@@ -375,20 +434,20 @@ export function CreateMovieDrawer({ onCreateMovie }: CreateMovieDrawerProps) {
             </div>
           </div>
 
-          <div className="flex gap-3 mt-6">
+          <div className="flex flex-col sm:flex-row gap-3 mt-4 sm:mt-6">
             <Button
               type="button"
               variant="outline"
-              className="flex-1 bg-mauve-dark-500 border-mauve-dark-600 text-white hover:bg-mauve-dark-600"
-              onClick={() => setOpen(false)}
+              className="flex-1 bg-mauve-dark-500 border-mauve-dark-600 text-white hover:bg-mauve-dark-600 py-2.5"
+              onClick={() => isEdit ? onClose?.() : setOpen(false)}
             >
               Cancelar
             </Button>
             <Button
               type="submit"
-              className="flex-1 bg-purple-dark-900 hover:bg-purple-dark-1000 text-white"
+              className="flex-1 bg-purple-dark-900 hover:bg-purple-dark-1000 text-white py-2.5"
             >
-              Adicionar filme
+              {isEdit ? "Salvar Alterações" : "Adicionar filme"}
             </Button>
           </div>
         </form>

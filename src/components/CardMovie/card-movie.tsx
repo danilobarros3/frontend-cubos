@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import type { Movie } from "@/types/movie-types";
 import { translateGenre } from "@/utils/translate-enums";
 
@@ -6,11 +7,19 @@ interface MovieCardProps {
 }
 
 export function MovieCard({ movie }: MovieCardProps) {
+  const navigate = useNavigate();
+  
   const formatGenres = (genres: string[]) => {
     return genres
       .slice(0, 3)
       .map((genre) => translateGenre(genre))
       .join(", ");
+  };
+
+  const handleCardClick = () => {
+    if (movie.id) {
+      navigate(`/detalhe-filme/${movie.id}`);
+    }
   };
 
   return (
@@ -22,6 +31,7 @@ export function MovieCard({ movie }: MovieCardProps) {
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
       }}
+      onClick={handleCardClick}
     >
       <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent" />
 

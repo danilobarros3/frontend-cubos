@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer/footer";
 import { RegisterAccount } from "@/pages/RegisterAccount/register-account";
 import { PrivateRoute } from "./private-route";
 import { Home } from "@/pages/Home/home";
+import { MovieDetails } from "@/pages/MovieDetails/movie-details";
 
 export function Router() {
   return (
@@ -16,6 +17,7 @@ export function Router() {
           <Route path="/criar-conta" element={<RegisterAccount />} />
           <Route element={<PrivateRoute />}>
             <Route path="/home" element={<Home />} />
+            <Route path="/detalhe-filme/:id" element={<MovieDetails />} />
           </Route>
         </Routes>
         <Footer />
