@@ -1,0 +1,55 @@
+import * as yup from "yup";
+
+export const createMovieSchema = yup.object().shape({
+  title: yup.string().required("Título é obrigatório"),
+  popularity: yup
+    .number()
+    .min(0, "Popularidade deve ser maior ou igual a 0")
+    .max(10, "Popularidade deve ser menor ou igual a 10")
+    .required("Popularidade é obrigatória"),
+  duration: yup
+    .number()
+    .min(1, "Duração deve ser maior que 0")
+    .required("Duração é obrigatória"),
+  releaseDate: yup.string().required("Data de lançamento é obrigatória"),
+  synopsis: yup
+    .string()
+    .min(10, "Sinopse deve ter pelo menos 10 caracteres")
+    .required("Sinopse é obrigatória"),
+  imageUrl: yup
+    .string()
+    .url("URL da imagem deve ser válida")
+    .required("URL da imagem é obrigatória"),
+  budget: yup
+    .number()
+    .min(0, "Orçamento deve ser maior ou igual a 0")
+    .required("Orçamento é obrigatório"),
+  originalLanguage: yup.string().required("Idioma original é obrigatório"),
+  vote: yup
+    .number()
+    .min(0, "Voto deve ser maior ou igual a 0")
+    .max(10, "Voto deve ser menor ou igual a 10")
+    .required("Voto é obrigatório"),
+  revenue: yup
+    .number()
+    .min(0, "Receita deve ser maior ou igual a 0")
+    .required("Receita é obrigatória"),
+  genres: yup
+    .array(yup.string())
+    .min(1, "Pelo menos um gênero deve ser selecionado")
+    .required("Gêneros são obrigatórios"),
+});
+
+export const initialValuesCreateMovie = {
+  title: "",
+  popularity: 0,
+  duration: 0,
+  releaseDate: "",
+  synopsis: "",
+  imageUrl: "",
+  budget: 0,
+  originalLanguage: "",
+  vote: 0,
+  revenue: 0,
+  genres: [],
+};

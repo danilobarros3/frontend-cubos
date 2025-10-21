@@ -68,4 +68,12 @@
   --color-mauve-dark-1000: #7c7a85;
   --color-mauve-dark-1100: #b5b2bc;
   --color-mauve-dark-1200: #eeeef0;
+
+  --color-background: var(--color-mauve-dark-100);
+  --color-foreground: var(--color-mauve-dark-1200);
+  --color-muted: var(--color-mauve-dark-300);
+  --color-muted-foreground: var(--color-mauve-dark-900);
+  --color-accent: var(--color-purple-dark-300);
+  --color-accent-foreground: var(--color-mauve-dark-1200);
+  --color-ring: var(--color-purple-dark-900);
 }

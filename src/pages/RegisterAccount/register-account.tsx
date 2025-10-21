@@ -12,6 +12,7 @@ import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
+import { BackgroundWrapper } from "@/components/BackgroundWrapper/background-wrapper";
 
 export function RegisterAccount() {
   const navigate = useNavigate();
@@ -46,19 +47,7 @@ export function RegisterAccount() {
   };
 
   return (
-    <div
-      className="flex-1 flex items-center justify-center px-4 relative"
-      style={{
-        background: `linear-gradient(
-          0deg,
-          rgba(18, 17, 19, 1) 0%,
-          rgba(18, 17, 19, 0.46) 49%,
-          rgba(18, 17, 19, 1) 100%
-        ), url('/src/assets/login-background.png')`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
+    <BackgroundWrapper>
       <div className="bg-mauve-dark-300 rounded-sm p-6 w-full max-w-[412px] relative z-10">
         <form
           onSubmit={registerAccountFormik.handleSubmit}
@@ -188,6 +177,6 @@ export function RegisterAccount() {
           </div>
         </form>
       </div>
-    </div>
+    </BackgroundWrapper>
   );
 }

@@ -50,7 +50,7 @@ export function Header() {
               onClick={handleLogout}
               disabled={loading}
             >
-              {loading ? "Saindo..." : "Sair"}
+              {loading ? "Saindo..." : "Logout"}
             </button>
           </div>
         )}

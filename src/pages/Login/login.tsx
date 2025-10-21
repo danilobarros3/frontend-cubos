@@ -12,6 +12,7 @@ import { useNavigate } from "react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { ForgotPasswordModal } from "@/components/ForgotPasswordModal/forgot-password-modal";
+import { BackgroundWrapper } from "@/components/BackgroundWrapper/background-wrapper";
 
 export function Login() {
   const [loading, setLoading] = useState(false);
@@ -47,19 +48,7 @@ export function Login() {
     navigate("/criar-conta");
   };
   return (
-    <div
-      className="flex-1 flex items-center justify-center px-4 relative"
-      style={{
-        background: `linear-gradient(
-          0deg,
-          rgba(18, 17, 19, 1) 0%,
-          rgba(18, 17, 19, 0.46) 49%,
-          rgba(18, 17, 19, 1) 100%
-        ), url('/src/assets/login-background.png')`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
+    <BackgroundWrapper>
       <div className="bg-mauve-dark-300 rounded-sm p-6 w-full max-w-[412px] relative z-10">
         <form
           onSubmit={loginFormik.handleSubmit}
@@ -135,6 +124,6 @@ export function Login() {
         open={forgotPasswordOpen} 
         onOpenChange={setForgotPasswordOpen} 
       />
-    </div>
+    </BackgroundWrapper>
   );
 }
