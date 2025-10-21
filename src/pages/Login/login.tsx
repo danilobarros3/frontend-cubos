@@ -13,10 +13,12 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { ForgotPasswordModal } from "@/components/ForgotPasswordModal/forgot-password-modal";
 import { BackgroundWrapper } from "@/components/BackgroundWrapper/background-wrapper";
+import { Eye, EyeOff } from "lucide-react";
 
 export function Login() {
   const [loading, setLoading] = useState(false);
   const [forgotPasswordOpen, setForgotPasswordOpen] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
   const loginFormik = useFormik({
     initialValues: initialValuesLogin,
@@ -36,7 +38,8 @@ export function Login() {
       toast.success(response.data.message || "Login realizado com sucesso");
       navigate("/home");
     } catch (error: any) {
-      const errorMessage = error.response?.data?.message || "Erro ao fazer login";
+      const errorMessage =
+        error.response?.data?.message || "Erro ao fazer login";
       toast.error(errorMessage);
       console.error("Erro no login:", error);
     } finally {
@@ -76,17 +79,31 @@ export function Login() {
 
           <div className="flex flex-col space-y-2">
             <Label className="text-white">Senha</Label>
-            <Input
-              type="password"
-              placeholder="Digite sua senha"
-              id="password"
-              name="password"
-              value={loginFormik.values.password}
-              onChange={loginFormik.handleChange}
-              onBlur={loginFormik.handleBlur}
-              disabled={loading}
-              className="bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900"
-            />
+            <div className="relative">
+              <Input
+                type={showPassword ? "text" : "password"}
+                placeholder="Digite sua senha"
+                id="password"
+                name="password"
+                value={loginFormik.values.password}
+                onChange={loginFormik.handleChange}
+                onBlur={loginFormik.handleBlur}
+                disabled={loading}
+                className="bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900 pr-10"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-mauve-dark-900 hover:text-white transition-colors"
+                disabled={loading}
+              >
+                {showPassword ? (
+                  <EyeOff className="h-4 w-4 cursor-pointer" />
+                ) : (
+                  <Eye className="h-4 w-4 cursor-pointer" />
+                )}
+              </button>
+            </div>
             {loginFormik.touched.password && loginFormik.errors.password && (
               <span className="text-red-500 text-sm">
                 {loginFormik.errors.password}
@@ -119,10 +136,10 @@ export function Login() {
           </div>
         </form>
       </div>
-      
-      <ForgotPasswordModal 
-        open={forgotPasswordOpen} 
-        onOpenChange={setForgotPasswordOpen} 
+
+      <ForgotPasswordModal
+        open={forgotPasswordOpen}
+        onOpenChange={setForgotPasswordOpen}
       />
     </BackgroundWrapper>
   );

@@ -17,6 +17,7 @@ import type { IForgotPassword } from "@/schemas/forgot-password.schema";
 import { useFormik } from "formik";
 import { useState } from "react";
 import { toast } from "sonner";
+import { Eye, EyeOff } from "lucide-react";
 
 interface ForgotPasswordModalProps {
   open: boolean;
@@ -25,6 +26,7 @@ interface ForgotPasswordModalProps {
 
 export function ForgotPasswordModal({ open, onOpenChange }: ForgotPasswordModalProps) {
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const forgotPasswordFormik = useFormik({
     initialValues: initialValuesForgotPassword,
@@ -89,18 +91,32 @@ export function ForgotPasswordModal({ open, onOpenChange }: ForgotPasswordModalP
           </div>
 
           <div className="flex flex-col space-y-2">
-            <Label className="text-white">Nova Senha</Label>
-            <Input
-              type="password"
-              placeholder="Digite sua nova senha"
-              id="newPassword"
-              name="newPassword"
-              value={forgotPasswordFormik.values.newPassword}
-              onChange={forgotPasswordFormik.handleChange}
-              onBlur={forgotPasswordFormik.handleBlur}
-              disabled={loading}
-              className="bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900"
-            />
+            <Label className="text-white">Nova senha</Label>
+            <div className="relative">
+              <Input
+                type={showPassword ? "text" : "password"}
+                placeholder="Digite sua nova senha"
+                id="newPassword"
+                name="newPassword"
+                value={forgotPasswordFormik.values.newPassword}
+                onChange={forgotPasswordFormik.handleChange}
+                onBlur={forgotPasswordFormik.handleBlur}
+                disabled={loading}
+                className="bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900 pr-10"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-mauve-dark-900 hover:text-white transition-colors"
+                disabled={loading}
+              >
+                {showPassword ? (
+                  <EyeOff className="h-4 w-4 cursor-pointer" />
+                ) : (
+                  <Eye className="h-4 w-4 cursor-pointer" />
+                )}
+              </button>
+            </div>
             {forgotPasswordFormik.touched.newPassword && forgotPasswordFormik.errors.newPassword && (
               <span className="text-red-500 text-sm">
                 {forgotPasswordFormik.errors.newPassword}
