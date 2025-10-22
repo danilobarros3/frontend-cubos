@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useFormik } from "formik";
+import { Upload } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -26,34 +27,36 @@ import {
 import { GENRES } from "@/types/movie-types";
 import { translateGenre } from "@/utils/translate-enums";
 import { durationOptions, languageOptions } from "@/utils/movie-options";
-import type { CreateMovieFormData, Movie } from "@/types/movie-types";
+import type { Movie } from "@/types/movie-types";
+import { toast } from "sonner";
 
 interface CreateMovieDrawerProps {
-  onCreateMovie?: (movie: CreateMovieFormData) => void;
+  onCreateMovie?: (formData: FormData) => void;
   isOpen?: boolean;
   onClose?: () => void;
   movie?: Movie;
   isEdit?: boolean;
 }
 
-export function CreateMovieDrawer({ 
-  onCreateMovie, 
-  isOpen = false, 
-  onClose, 
-  movie, 
-  isEdit = false 
+export function CreateMovieDrawer({
+  onCreateMovie,
+  isOpen = false,
+  onClose,
+  movie,
+  isEdit = false,
 }: CreateMovieDrawerProps) {
   const [open, setOpen] = useState(false);
   const [selectedGenre, setSelectedGenre] = useState<string>("");
   const [selectedDuration, setSelectedDuration] = useState<string>("");
   const [selectedLanguage, setSelectedLanguage] = useState<string>("");
+  const [isUploading, setIsUploading] = useState(false);
 
   useEffect(() => {
     if (isEdit && movie) {
       const editValues = {
         title: movie.title,
         synopsis: movie.synopsis,
-        imageUrl: movie.imageUrl,
+        imageFile: movie.imageUrl,
         trailerUrl: movie.trailerUrl || "",
         releaseDate: movie.releaseDate,
         duration: movie.duration,
@@ -74,21 +77,64 @@ export function CreateMovieDrawer({
   const createMovieFormFormik = useFormik({
     initialValues: initialValuesCreateMovie,
     validationSchema: createMovieSchema,
-    onSubmit: (values) => {
-      const movieData = {
-        ...values,
-        genres: selectedGenre ? [selectedGenre] : [],
-        duration: selectedDuration ? parseInt(selectedDuration, 10) : values.duration,
-        originalLanguage: selectedLanguage || values.originalLanguage,
-      };
+    onSubmit: async (values) => {
+      if (!isEdit && !values.imageFile) {
+        createMovieFormFormik.setFieldError(
+          "imageFile",
+          "Imagem é obrigatória"
+        );
+        return;
+      }
 
-      onCreateMovie?.(movieData);
-      createMovieFormFormik.resetForm();
-      setSelectedGenre("");
-      setSelectedDuration("");
-      setSelectedLanguage("");
-      setOpen(false);
-      onClose?.();
+      setIsUploading(true);
+
+      try {
+        const formData = new FormData();
+
+        formData.append("title", values.title);
+        formData.append("popularity", values.popularity.toString());
+        formData.append(
+          "duration",
+          (selectedDuration
+            ? parseInt(selectedDuration, 10)
+            : values.duration
+          ).toString()
+        );
+        formData.append("releaseDate", values.releaseDate);
+        formData.append("synopsis", values.synopsis);
+        formData.append("budget", values.budget.toString());
+        formData.append(
+          "originalLanguage",
+          selectedLanguage || values.originalLanguage
+        );
+        formData.append("vote", values.vote.toString());
+        formData.append("revenue", values.revenue.toString());
+        formData.append(
+          "genres",
+          JSON.stringify(selectedGenre ? [selectedGenre] : [])
+        );
+        formData.append("trailerUrl", values.trailerUrl || "");
+
+        if (values.imageFile) {
+          formData.append("image", values.imageFile);
+        }
+
+        onCreateMovie?.(formData);
+        createMovieFormFormik.resetForm();
+        setSelectedGenre("");
+        setSelectedDuration("");
+        setSelectedLanguage("");
+        setOpen(false);
+        onClose?.();
+      } catch (error) {
+        toast.error("Erro ao criar filme");
+        createMovieFormFormik.setFieldError(
+          "imageFile",
+          "Erro ao processar dados"
+        );
+      } finally {
+        setIsUploading(false);
+      }
     },
   });
 
@@ -108,7 +154,10 @@ export function CreateMovieDrawer({
   };
 
   return (
-    <Sheet open={isEdit ? isOpen : open} onOpenChange={isEdit ? onClose : setOpen}>
+    <Sheet
+      open={isEdit ? isOpen : open}
+      onOpenChange={isEdit ? onClose : setOpen}
+    >
       {!isEdit && (
         <SheetTrigger asChild>
           <button className="bg-purple-dark-900 hover:bg-purple-dark-1000 text-white px-5 py-2.5 rounded-[2px] cursor-pointer w-full md:w-fit">
@@ -124,10 +173,9 @@ export function CreateMovieDrawer({
                 {isEdit ? "Editar Filme" : "Adicionar Filme"}
               </SheetTitle>
               <SheetDescription className="text-gray-400 mt-2 text-sm sm:text-base">
-                {isEdit 
+                {isEdit
                   ? "Edite os detalhes do filme selecionado."
-                  : "Adicione um novo filme à sua coleção. Preencha os detalhes do filme que você deseja incluir."
-                }
+                  : "Adicione um novo filme à sua coleção. Preencha os detalhes do filme que você deseja incluir."}
               </SheetDescription>
             </div>
           </div>
@@ -187,20 +235,25 @@ export function CreateMovieDrawer({
                 <Label htmlFor="duration" className="text-white">
                   Duração *
                 </Label>
-                <Select onValueChange={handleDurationChange} value={selectedDuration}>
+                <Select
+                  onValueChange={handleDurationChange}
+                  value={selectedDuration}
+                >
                   <SelectTrigger className="mt-2 bg-mauve-dark-500 border-mauve-dark-600 text-white">
                     <SelectValue placeholder="Selecione duração" />
                   </SelectTrigger>
                   <SelectContent className="bg-mauve-dark-500 border-mauve-dark-600">
-                    {durationOptions?.map((option: { value: string; label: string }) => (
-                      <SelectItem
-                        key={option.value}
-                        value={option.value}
-                        className="text-white hover:bg-mauve-dark-600"
-                      >
-                        {option.label}
-                      </SelectItem>
-                    ))}
+                    {durationOptions?.map(
+                      (option: { value: string; label: string }) => (
+                        <SelectItem
+                          key={option.value}
+                          value={option.value}
+                          className="text-white hover:bg-mauve-dark-600"
+                        >
+                          {option.label}
+                        </SelectItem>
+                      )
+                    )}
                   </SelectContent>
                 </Select>
                 {createMovieFormFormik.touched.duration &&
@@ -234,28 +287,28 @@ export function CreateMovieDrawer({
                   )}
               </div>
               <div>
-              <Label htmlFor="vote" className="text-white">
-                Avaliação (0-10) *
-              </Label>
-              <Input
-                id="vote"
-                name="vote"
-                type="number"
-                step="0.1"
-                min="0"
-                max="10"
-                value={createMovieFormFormik.values.vote}
-                onChange={createMovieFormFormik.handleChange}
-                onBlur={createMovieFormFormik.handleBlur}
-                className="mt-2 bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900"
-              />
-              {createMovieFormFormik.touched.vote &&
-                createMovieFormFormik.errors.vote && (
-                  <span className="text-red-500 text-sm">
-                    {createMovieFormFormik.errors.vote}
-                  </span>
-                )}
-            </div>
+                <Label htmlFor="vote" className="text-white">
+                  Avaliação (0-10) *
+                </Label>
+                <Input
+                  id="vote"
+                  name="vote"
+                  type="number"
+                  step="0.1"
+                  min="0"
+                  max="10"
+                  value={createMovieFormFormik.values.vote}
+                  onChange={createMovieFormFormik.handleChange}
+                  onBlur={createMovieFormFormik.handleBlur}
+                  className="mt-2 bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900"
+                />
+                {createMovieFormFormik.touched.vote &&
+                  createMovieFormFormik.errors.vote && (
+                    <span className="text-red-500 text-sm">
+                      {createMovieFormFormik.errors.vote}
+                    </span>
+                  )}
+              </div>
             </div>
 
             <div className="space-y-4">
@@ -305,15 +358,19 @@ export function CreateMovieDrawer({
               </div>
             </div>
             <div className="w-full">
-                <Label htmlFor="originalLanguage" className="text-white w-full">
-                  Idioma Original *
-                </Label>
-                <Select onValueChange={handleLanguageChange} value={selectedLanguage}>
-                  <SelectTrigger className="mt-2 bg-mauve-dark-500 border-mauve-dark-600 text-white w-full">
-                    <SelectValue placeholder="Selecione um idioma" />
-                  </SelectTrigger>
-                  <SelectContent className="bg-mauve-dark-500 border-mauve-dark-600">
-                    {languageOptions?.map((option: { value: string; label: string }) => (
+              <Label htmlFor="originalLanguage" className="text-white w-full">
+                Idioma Original *
+              </Label>
+              <Select
+                onValueChange={handleLanguageChange}
+                value={selectedLanguage}
+              >
+                <SelectTrigger className="mt-2 bg-mauve-dark-500 border-mauve-dark-600 text-white w-full">
+                  <SelectValue placeholder="Selecione um idioma" />
+                </SelectTrigger>
+                <SelectContent className="bg-mauve-dark-500 border-mauve-dark-600">
+                  {languageOptions?.map(
+                    (option: { value: string; label: string }) => (
                       <SelectItem
                         key={option.value}
                         value={option.value}
@@ -321,37 +378,63 @@ export function CreateMovieDrawer({
                       >
                         {option.label}
                       </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                {createMovieFormFormik.touched.originalLanguage &&
-                  createMovieFormFormik.errors.originalLanguage && (
-                    <span className="text-red-500 text-sm">
-                      {createMovieFormFormik.errors.originalLanguage}
-                    </span>
+                    )
                   )}
-              </div>
-
-            <div>
-              <Label htmlFor="imageUrl" className="text-white">
-                URL da Imagem *
-              </Label>
-              <Input
-                id="imageUrl"
-                name="imageUrl"
-                type="url"
-                value={createMovieFormFormik.values.imageUrl}
-                onChange={createMovieFormFormik.handleChange}
-                onBlur={createMovieFormFormik.handleBlur}
-                placeholder="https://exemplo.com/imagem.jpg"
-                className="mt-2 bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900"
-              />
-              {createMovieFormFormik.touched.imageUrl &&
-                createMovieFormFormik.errors.imageUrl && (
+                </SelectContent>
+              </Select>
+              {createMovieFormFormik.touched.originalLanguage &&
+                createMovieFormFormik.errors.originalLanguage && (
                   <span className="text-red-500 text-sm">
-                    {createMovieFormFormik.errors.imageUrl}
+                    {createMovieFormFormik.errors.originalLanguage}
                   </span>
                 )}
+            </div>
+
+            <div>
+              <Label htmlFor="imageFile" className="text-white">
+                Imagem do Filme {!isEdit ? "*" : "(opcional)"}
+              </Label>
+              <div className="mt-2 relative">
+                <Input
+                  id="imageFile"
+                  name="imageFile"
+                  type="file"
+                  accept="image/*"
+                  onChange={(event) => {
+                    const file = event.currentTarget.files?.[0] || null;
+                    createMovieFormFormik.setFieldValue("imageFile", file);
+                  }}
+                  onBlur={createMovieFormFormik.handleBlur}
+                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                />
+                <div className="bg-mauve-dark-500 border border-mauve-dark-600 rounded-md p-4 flex items-center justify-center gap-3 hover:bg-mauve-dark-400 transition-colors cursor-pointer">
+                  <Upload className="h-5 w-5 text-purple-dark-900" />
+                  <span className="text-white font-medium">
+                    {createMovieFormFormik.values.imageFile 
+                      ? createMovieFormFormik.values.imageFile.name 
+                      : "Escolher arquivo"}
+                  </span>
+                </div>
+              </div>
+              {createMovieFormFormik.touched.imageFile &&
+                createMovieFormFormik.errors.imageFile && (
+                  <span className="text-red-500 text-sm">
+                    {createMovieFormFormik.errors.imageFile}
+                  </span>
+                )}
+              {(createMovieFormFormik.values.imageFile || (isEdit && movie?.imageUrl)) && (
+                <div className="mt-2">
+                  <img
+                    src={
+                      createMovieFormFormik.values.imageFile && createMovieFormFormik.values.imageFile instanceof File
+                        ? URL.createObjectURL(createMovieFormFormik.values.imageFile)
+                        : movie?.imageUrl
+                    }
+                    alt="Preview"
+                    className="w-32 h-32 object-cover rounded border border-mauve-dark-600"
+                  />
+                </div>
+              )}
             </div>
 
             <div>
@@ -406,7 +489,10 @@ export function CreateMovieDrawer({
               <div className="w-full">
                 <Label className="text-white">Gênero *</Label>
                 <div className="space-y-3 mt-2">
-                  <Select onValueChange={handleGenreChange} value={selectedGenre}>
+                  <Select
+                    onValueChange={handleGenreChange}
+                    value={selectedGenre}
+                  >
                     <SelectTrigger className="bg-mauve-dark-500 border-mauve-dark-600 text-white w-full">
                       <SelectValue placeholder="Selecione um gênero" />
                     </SelectTrigger>
@@ -439,15 +525,20 @@ export function CreateMovieDrawer({
               type="button"
               variant="outline"
               className="flex-1 bg-mauve-dark-500 border-mauve-dark-600 text-white hover:bg-mauve-dark-600 py-2.5"
-              onClick={() => isEdit ? onClose?.() : setOpen(false)}
+              onClick={() => (isEdit ? onClose?.() : setOpen(false))}
             >
               Cancelar
             </Button>
             <Button
               type="submit"
-              className="flex-1 bg-purple-dark-900 hover:bg-purple-dark-1000 text-white py-2.5"
+              disabled={isUploading}
+              className="flex-1 bg-purple-dark-900 hover:bg-purple-dark-1000 text-white py-2.5 disabled:opacity-50"
             >
-              {isEdit ? "Salvar Alterações" : "Adicionar filme"}
+              {isUploading
+                ? "Enviando..."
+                : isEdit
+                ? "Salvar Alterações"
+                : "Adicionar filme"}
             </Button>
           </div>
         </form>

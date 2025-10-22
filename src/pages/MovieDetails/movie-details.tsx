@@ -57,13 +57,18 @@ export function MovieDetails() {
     }
   };
 
-  const handleEditMovie = async (movieData: any) => {
+  const handleEditMovie = async (formData: FormData) => {
     if (!movie?.id) return;
 
     try {
       const response = await api.put(
         `api/movies/updateMovie/${movie.id}`,
-        movieData
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        }
       );
       toast.success(response.data.message || "Filme atualizado com sucesso");
       setShowEditDrawer(false);

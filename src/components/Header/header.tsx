@@ -32,12 +32,12 @@ export function Header() {
           <div>
             <img
               src={HeaderCubosLogo}
-              alt="logo Cubos"
+              alt="Logomarca da Cubos Tecnologia"
               className="hidden md:block"
             />
             <img
               src={HeaderCubosLogoMobile}
-              alt="logo Cubos"
+              alt="Logomarca da Cubos Tecnologia"
               className="block md:hidden"
             />
           </div>

@@ -16,10 +16,17 @@ export const createMovieSchema = yup.object().shape({
     .string()
     .min(10, "Sinopse deve ter pelo menos 10 caracteres")
     .required("Sinopse é obrigatória"),
-  imageUrl: yup
-    .string()
-    .url("URL da imagem deve ser válida")
-    .required("URL da imagem é obrigatória"),
+  imageFile: yup
+    .mixed()
+    .test("fileType", "Apenas arquivos de imagem são permitidos", (value) => {
+      if (!value) return false;
+      return value instanceof File && value.type.startsWith("image/");
+    })
+    .test("fileSize", "O arquivo deve ter no máximo 5MB", (value) => {
+      if (!value) return false;
+      return value instanceof File && value.size <= 5 * 1024 * 1024;
+    })
+    .required("Imagem é obrigatória"),
   budget: yup
     .number()
     .min(0, "Orçamento deve ser maior ou igual a 0")
@@ -50,7 +57,7 @@ export const initialValuesCreateMovie = {
   duration: 0,
   releaseDate: "",
   synopsis: "",
-  imageUrl: "",
+  imageFile: null as File | null,
   budget: 0,
   originalLanguage: "",
   vote: 0,

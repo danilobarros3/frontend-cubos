@@ -2,7 +2,7 @@ import { BackgroundWrapper } from "@/components/BackgroundWrapper/background-wra
 import { Input } from "@/components/ui/input";
 import { Loader, Search } from "lucide-react";
 import { CreateMovieDrawer } from "@/components/CreateMovieDrawer/create-movie-drawer";
-import type { CreateMovieFormData, Movie } from "@/types/movie-types";
+import type { Movie } from "@/types/movie-types";
 import { api } from "@/services/api";
 import { toast } from "sonner";
 import { MovieCard } from "@/components/CardMovie/card-movie";
@@ -85,9 +85,13 @@ export function Home() {
     }
   };
 
-  const handleCreateMovie = async (values: CreateMovieFormData) => {
+  const handleCreateMovie = async (formData: FormData) => {
     try {
-      const response = await api.post("/api/movies/createMovie", values);
+      const response = await api.post("/api/movies/createMovie", formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
       toast.success(response.data.message || "Filme adicionado com sucesso");
       getAllMovies({ page: 1, pageSize: 10 });
     } catch (error: any) {
