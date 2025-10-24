@@ -184,10 +184,9 @@ O sistema implementa autenticação JWT com:
 
 Este projeto está sob a licença MIT.
 
-## 👨‍💻 Desenvolvedor
-
-**Danilo Barros** - Desenvolvedor Fullstack
-
 ## 🙏 Agradecimentos
 
 Agradeço à **Cubos Tecnologia** pela oportunidade de participar deste processo seletivo e pela chance de demonstrar minhas habilidades técnicas através deste projeto.
+
+Att,
+Danilo Vieira Barros
