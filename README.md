@@ -61,6 +61,9 @@ Uma aplicação web para gerenciamento de filmes desenvolvida com React, TypeScr
 ## Drawer para criação de filmes - Desktop
 <img width="2560" height="1080" alt="Screenshot 2025-10-24 at 15 21 21" src="https://github.com/user-attachments/assets/091139b0-b955-4e98-a15d-a374aa39482b" />
 
+## Drawer com informações dos filmes e o preview da imagem
+<img width="1438" height="898" alt="Screenshot 2025-10-24 at 18 21 07" src="https://github.com/user-attachments/assets/f2426ae4-db6f-4018-8c64-e21253260474" />
+
 ## Detalhes do filme - Mobile
 <img width="495" height="922" alt="Screenshot 2025-10-24 at 17 11 36" src="https://github.com/user-attachments/assets/c74c5b93-970a-4c4b-843a-42ea5d211989" />
 
