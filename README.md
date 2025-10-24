@@ -26,7 +26,7 @@ Uma aplicação web para gerenciamento de filmes desenvolvida com React, TypeScr
 ## Login - Mobile
 <img width="510" height="936" alt="Screenshot 2025-10-24 at 00 49 46" src="https://github.com/user-attachments/assets/59e3772a-9f19-46cf-bd89-67ad20070563" />
 
-##Login - Desktop
+## Login - Desktop
 <img width="2560" height="1080" alt="Screenshot 2025-10-24 at 15 20 12" src="https://github.com/user-attachments/assets/92951ac6-fd20-4ff9-b4ee-8d9a2efa1fd8" />
 
 ## Criar conta - Mobile
@@ -49,11 +49,37 @@ Uma aplicação web para gerenciamento de filmes desenvolvida com React, TypeScr
 - **Visualizar Detalhes** - Página dedicada com informações completas
 - **Excluir Filmes** - Remoção com confirmação no modal
 
+## Listagem de filmes - Mobile
+<img width="524" height="926" alt="Screenshot 2025-10-24 at 00 51 39" src="https://github.com/user-attachments/assets/06240cde-01d2-4677-afec-4c28a5c14bc8" />
+
+## Listagem de filmes - Desktop
+<img width="2560" height="1080" alt="Screenshot 2025-10-24 at 15 20 57" src="https://github.com/user-attachments/assets/0ca38f4c-105a-45b9-a6c4-87dcd79b59f2" />
+
+## Drawer para criação de filmes - Mobile
+<img width="476" height="917" alt="Screenshot 2025-10-24 at 00 57 04" src="https://github.com/user-attachments/assets/b0b9022f-1493-40ad-bebf-0c1531e284a2" />
+
+## Drawer para criação de filmes - Desktop
+<img width="2560" height="1080" alt="Screenshot 2025-10-24 at 15 21 21" src="https://github.com/user-attachments/assets/091139b0-b955-4e98-a15d-a374aa39482b" />
+
+## Detalhes do filme - Mobile
+<img width="495" height="922" alt="Screenshot 2025-10-24 at 17 11 36" src="https://github.com/user-attachments/assets/c74c5b93-970a-4c4b-843a-42ea5d211989" />
+
+## Detalhes do filme - Desktop
+<img width="2560" height="1080" alt="Screenshot 2025-10-24 at 15 21 38" src="https://github.com/user-attachments/assets/b2e88f02-3064-4244-a517-fe4ceb0471ef" />
+
+## Modal de confirmar a exclusão do filme
+<img width="2560" height="1080" alt="Screenshot 2025-10-24 at 15 22 36" src="https://github.com/user-attachments/assets/623ea69e-03fa-453c-aad5-96b051fc794a" />
+
+
+
 ### 🔍 Filtros Avançados
 - **Filtro por Gênero** - Ação, Comédia, Drama, Terror, etc.
 - **Filtro por Duração** - Diferentes faixas de tempo
 - **Filtro por Idioma** - Português, Inglês, Espanhol.
 - **Filtro por Data** - Período de lançamento, podendo escolher um range por data inicial e final.
+
+## Modal de filtros
+<img width="470" height="930" alt="Screenshot 2025-10-24 at 11 22 23" src="https://github.com/user-attachments/assets/9728a95b-512c-4212-bf1a-9ffb286ac62a" />
 
 ### 📸 Upload de Imagens
 - **Integração com Amazon S3** - Armazenamento seguro de imagens
