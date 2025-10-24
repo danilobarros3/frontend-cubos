@@ -12,12 +12,14 @@ import { DeleteMovieModal } from "@/components/DeleteMovieModal/delete-movie-mod
 import { CreateMovieDrawer } from "@/components/CreateMovieDrawer/create-movie-drawer";
 import { toast } from "sonner";
 import { durationOptions, languageOptions } from "@/utils/movie-options";
+import { Loader2 } from "lucide-react";
 export function MovieDetails() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [movie, setMovie] = useState<Movie | undefined>(undefined);
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState(false);
+  const [editing, setEditing] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [showEditDrawer, setShowEditDrawer] = useState(false);
 
@@ -25,6 +27,7 @@ export function MovieDetails() {
     try {
       setLoading(true);
       const response = await api.get(`api/movies/getMoviesById/${movieId}`);
+      await new Promise(resolve => setTimeout(resolve, 2000));
       setMovie(response.data);
     } catch (err) {
       toast.error("Erro ao carregar detalhes do filme");
@@ -46,13 +49,14 @@ export function MovieDetails() {
     try {
       setDeleting(true);
       await api.delete(`api/movies/deleteMovie/${movie.id}`);
+      await new Promise(resolve => setTimeout(resolve, 2000));
       toast.success("Filme excluído com sucesso!");
       navigate("/home");
     } catch (err) {
       toast.error("Erro ao excluir filme");
     } finally {
-      setDeleting(false);
       setShowDeleteModal(false);
+      setDeleting(false);
     }
   };
 
@@ -60,6 +64,7 @@ export function MovieDetails() {
     if (!movie?.id) return;
 
     try {
+      setEditing(true);
       const { imageFile, ...jsonData } = movieData;
       
       const response = await api.put(
@@ -83,23 +88,23 @@ export function MovieDetails() {
         });
       }
       
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
       toast.success(response.data.message || "Filme atualizado com sucesso");
       setShowEditDrawer(false);
       getMovieDetails(movie.id.toString());
     } catch (err) {
       const errorMessage = (err as any).response.data.message;
       toast.error(errorMessage || "Erro ao atualizar filme");
+    } finally {
+      setEditing(false);
     }
   };
 
-  if (loading) {
+  if (loading || editing || deleting) {
     return (
-      <div className="min-h-screen bg-background">
-        <div className="flex items-center justify-center min-h-[400px]">
-          <div className="text-white text-xl">
-            Carregando detalhes do filme...
-          </div>
-        </div>
+      <div className="min-h-screen bg-mauve-dark-100 flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-purple-900" />
       </div>
     );
   }
@@ -108,7 +113,7 @@ export function MovieDetails() {
     return (
       <div className="min-h-screen bg-background">
         <div className="flex items-center justify-center min-h-[400px]">
-          <div className="text-white text-xl">{"Filme não encontrado"}</div>
+          <div className="text-white text-xl">Filme não encontrado</div>
         </div>
       </div>
     );

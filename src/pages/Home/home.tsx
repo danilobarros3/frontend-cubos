@@ -1,6 +1,6 @@
 import { BackgroundWrapper } from "@/components/BackgroundWrapper/background-wrapper";
 import { Input } from "@/components/ui/input";
-import { Loader, Search } from "lucide-react";
+import { Loader2, Search } from "lucide-react";
 import { CreateMovieDrawer } from "@/components/CreateMovieDrawer/create-movie-drawer";
 import type { Movie } from "@/types/movie-types";
 import { api } from "@/services/api";
@@ -51,7 +51,7 @@ export function Home() {
   const getAllMovies = async (currentFilters: IMovieFilter) => {
     try {
       setIsFetching(true);
-
+      setIsLoading(true);
       const cleanFilters = Object.fromEntries(
         Object.entries(currentFilters).filter(
           ([_, value]) => value !== undefined && value !== ""
@@ -61,7 +61,7 @@ export function Home() {
       const response = await api.get<MoviesResponse>("/api/movies/getMovies", {
         params: cleanFilters,
       });
-
+      await new Promise(resolve => setTimeout(resolve, 1000));
       const responseData = response.data;
       if (responseData && responseData.movies) {
         setMovies(responseData.movies);
@@ -86,6 +86,7 @@ export function Home() {
   };
 
   const handleCreateMovie = async (movieData: any) => {
+    setIsLoading(true);
     try {
       const formData = new FormData();
       
@@ -110,7 +111,7 @@ export function Home() {
           "Content-Type": "multipart/form-data",
         },
       });
-      
+      await new Promise(resolve => setTimeout(resolve, 2000));
       toast.success(response.data.message || "Filme adicionado com sucesso");
       getAllMovies({ page: 1, pageSize: 10 });
     } catch (error: any) {
@@ -118,6 +119,8 @@ export function Home() {
         error.response?.data?.message || "Erro ao adicionar filme";
       toast.error(errorMessage);
       console.error(error);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -126,6 +129,8 @@ export function Home() {
   }, [filters]);
 
   const handleApplyFilters = (newFilters: IMovieFilter) => {
+    setIsFetching(true);
+    try {
     const updatedFilters = {
       ...newFilters,
       page: 1,
@@ -135,11 +140,18 @@ export function Home() {
 
     setFilters(updatedFilters);
     setPage(1);
+    } catch (error) {
+      console.error("Erro ao aplicar filtros:", error);
+      toast.error("Erro ao aplicar filtros");
+    } finally {
+      setIsFetching(false);
+    }
   };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSearching(true);
+    try {
     const newFilters = {
       ...filters,
       page: 1,
@@ -149,7 +161,12 @@ export function Home() {
 
     setFilters(newFilters);
     setPage(1);
-    setIsSearching(false);
+    } catch (error) {
+      console.error("Erro ao pesquisar filmes:", error);
+      toast.error("Erro ao pesquisar filmes");
+    } finally {
+      setIsSearching(false);
+    }
   };
 
   const handlePageChange = (newPage: number) => {
@@ -157,10 +174,10 @@ export function Home() {
     setFilters((prev) => ({ ...prev, page: newPage }));
   };
 
-  if (isLoading) {
+  if (isLoading || isFetching || isSearching) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center bg-mauve-dark-100">
-        <Loader className="w-8 h-8" />
+      <div className="min-h-screen bg-mauve-dark-100 flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-purple-900" />
       </div>
     );
   }
@@ -197,12 +214,6 @@ export function Home() {
             <CreateMovieDrawer onCreateMovie={handleCreateMovie} />
           </div>
         </div>
-
-        {(isFetching || isSearching) && (
-          <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
-            <Loader className="w-12 h-12 animate-spin text-purple-dark-a200" />
-          </div>
-        )}
 
         {!movies || movies.length === 0 ? (
           <div className="text-center flex justify-center items-center">
