@@ -85,13 +85,32 @@ export function Home() {
     }
   };
 
-  const handleCreateMovie = async (formData: FormData) => {
+  const handleCreateMovie = async (movieData: any) => {
     try {
+      const formData = new FormData();
+      
+      formData.append("title", movieData.title);
+      formData.append("popularity", movieData.popularity.toString());
+      formData.append("duration", movieData.duration.toString());
+      formData.append("releaseDate", movieData.releaseDate);
+      formData.append("synopsis", movieData.synopsis);
+      formData.append("budget", movieData.budget.toString());
+      formData.append("originalLanguage", movieData.originalLanguage);
+      formData.append("vote", movieData.vote.toString());
+      formData.append("revenue", movieData.revenue.toString());
+      formData.append("genres", JSON.stringify(movieData.genres));
+      formData.append("trailerUrl", movieData.trailerUrl);
+      
+      if (movieData.imageFile) {
+        formData.append("image", movieData.imageFile);
+      }
+      
       const response = await api.post("/api/movies/createMovie", formData, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
       });
+      
       toast.success(response.data.message || "Filme adicionado com sucesso");
       getAllMovies({ page: 1, pageSize: 10 });
     } catch (error: any) {

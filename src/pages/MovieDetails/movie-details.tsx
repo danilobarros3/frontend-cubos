@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { api } from "@/services/api";
 import { translateGenre } from "@/utils/translate-enums";
-import type { Movie } from "@/types/movie-types";
+import type { Movie, CreateMovieFormData } from "@/types/movie-types";
 import {
   convertYouTubeUrlToEmbed,
   formatCurrency,
@@ -12,7 +12,6 @@ import { DeleteMovieModal } from "@/components/DeleteMovieModal/delete-movie-mod
 import { CreateMovieDrawer } from "@/components/CreateMovieDrawer/create-movie-drawer";
 import { toast } from "sonner";
 import { durationOptions, languageOptions } from "@/utils/movie-options";
-
 export function MovieDetails() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -57,19 +56,33 @@ export function MovieDetails() {
     }
   };
 
-  const handleEditMovie = async (formData: FormData) => {
+  const handleEditMovie = async (movieData: CreateMovieFormData) => {
     if (!movie?.id) return;
 
     try {
+      const { imageFile, ...jsonData } = movieData;
+      
       const response = await api.put(
         `api/movies/updateMovie/${movie.id}`,
-        formData,
+        jsonData,
         {
           headers: {
-            "Content-Type": "multipart/form-data",
+            "Content-Type": "application/json",
           },
         }
       );
+      
+      if (imageFile) {
+        const imageFormData = new FormData();
+        imageFormData.append("image", imageFile);
+        
+        await api.patch(`/api/movies/updateImageByMovieId/${movie.id}`, imageFormData, {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        });
+      }
+      
       toast.success(response.data.message || "Filme atualizado com sucesso");
       setShowEditDrawer(false);
       getMovieDetails(movie.id.toString());

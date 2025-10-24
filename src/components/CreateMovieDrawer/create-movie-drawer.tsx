@@ -22,16 +22,17 @@ import {
 } from "@/components/ui/select";
 import {
   createMovieSchema,
+  editMovieSchema,
   initialValuesCreateMovie,
 } from "@/schemas/create-movie.schema";
 import { GENRES } from "@/types/movie-types";
 import { translateGenre } from "@/utils/translate-enums";
 import { durationOptions, languageOptions } from "@/utils/movie-options";
-import type { Movie } from "@/types/movie-types";
+import type { Movie, CreateMovieFormData } from "@/types/movie-types";
 import { toast } from "sonner";
 
 interface CreateMovieDrawerProps {
-  onCreateMovie?: (formData: FormData) => void;
+  onCreateMovie?: (movieData: CreateMovieFormData) => void;
   isOpen?: boolean;
   onClose?: () => void;
   movie?: Movie;
@@ -56,7 +57,7 @@ export function CreateMovieDrawer({
       const editValues = {
         title: movie.title,
         synopsis: movie.synopsis,
-        imageFile: movie.imageUrl,
+        imageFile: null,
         trailerUrl: movie.trailerUrl || "",
         releaseDate: movie.releaseDate,
         duration: movie.duration,
@@ -67,7 +68,7 @@ export function CreateMovieDrawer({
         vote: movie.vote,
         genres: movie.genres || [],
       };
-      createMovieFormFormik.setValues(editValues as any);
+      createMovieFormFormik.setValues(editValues);
       setSelectedGenre(movie.genres?.[0] || "");
       setSelectedDuration(movie.duration.toString());
       setSelectedLanguage(movie.originalLanguage);
@@ -76,50 +77,29 @@ export function CreateMovieDrawer({
 
   const createMovieFormFormik = useFormik({
     initialValues: initialValuesCreateMovie,
-    validationSchema: createMovieSchema,
+    validationSchema: isEdit ? editMovieSchema : createMovieSchema,
     onSubmit: async (values) => {
-      if (!isEdit && !values.imageFile) {
-        createMovieFormFormik.setFieldError(
-          "imageFile",
-          "Imagem é obrigatória"
-        );
-        return;
-      }
-
       setIsUploading(true);
 
       try {
-        const formData = new FormData();
-
-        formData.append("title", values.title);
-        formData.append("popularity", values.popularity.toString());
-        formData.append(
-          "duration",
-          (selectedDuration
+        const movieData: CreateMovieFormData = {
+          title: values.title,
+          popularity: values.popularity,
+          duration: selectedDuration
             ? parseInt(selectedDuration, 10)
-            : values.duration
-          ).toString()
-        );
-        formData.append("releaseDate", values.releaseDate);
-        formData.append("synopsis", values.synopsis);
-        formData.append("budget", values.budget.toString());
-        formData.append(
-          "originalLanguage",
-          selectedLanguage || values.originalLanguage
-        );
-        formData.append("vote", values.vote.toString());
-        formData.append("revenue", values.revenue.toString());
-        formData.append(
-          "genres",
-          JSON.stringify(selectedGenre ? [selectedGenre] : [])
-        );
-        formData.append("trailerUrl", values.trailerUrl || "");
+            : values.duration,
+          releaseDate: values.releaseDate,
+          synopsis: values.synopsis,
+          budget: values.budget,
+          originalLanguage: selectedLanguage || values.originalLanguage,
+          vote: values.vote,
+          revenue: values.revenue,
+          genres: selectedGenre ? [selectedGenre] : [],
+          trailerUrl: values.trailerUrl || "",
+          imageFile: values.imageFile,
+        };
 
-        if (values.imageFile) {
-          formData.append("image", values.imageFile);
-        }
-
-        onCreateMovie?.(formData);
+        onCreateMovie?.(movieData);
         createMovieFormFormik.resetForm();
         setSelectedGenre("");
         setSelectedDuration("");
