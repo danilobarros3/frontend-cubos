@@ -2,7 +2,7 @@ import { BackgroundWrapper } from "@/components/BackgroundWrapper/background-wra
 import { Input } from "@/components/ui/input";
 import { Loader2, Search } from "lucide-react";
 import { CreateMovieDrawer } from "@/components/CreateMovieDrawer/create-movie-drawer";
-import type { Movie } from "@/types/movie-types";
+import type { Movie, CreateMovieFormData } from "@/types/movie-types";
 import { api } from "@/services/api";
 import { toast } from "sonner";
 import { MovieCard } from "@/components/CardMovie/card-movie";
@@ -85,7 +85,7 @@ export function Home() {
     }
   };
 
-  const handleCreateMovie = async (movieData: any) => {
+  const handleCreateMovie = async (movieData: CreateMovieFormData) => {
     setIsLoading(true);
     try {
       const formData = new FormData();
@@ -100,7 +100,7 @@ export function Home() {
       formData.append("vote", movieData.vote.toString());
       formData.append("revenue", movieData.revenue.toString());
       formData.append("genres", JSON.stringify(movieData.genres));
-      formData.append("trailerUrl", movieData.trailerUrl);
+      formData.append("trailerUrl", movieData.trailerUrl || "");
       
       if (movieData.imageFile) {
         formData.append("image", movieData.imageFile);

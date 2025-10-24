@@ -1,73 +1,147 @@
-# React + TypeScript + Vite
+# 🎬 Frontend Cubos - Sistema de Gerenciamento de Filmes
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Uma aplicação web para gerenciamento de filmes desenvolvida com React, TypeScript e Vite, oferecendo uma interface com funcionalidades para criar, editar, visualizar e gerenciar filmes com autenticação completa.
 
-Currently, two official plugins are available:
+## 🚀 Tecnologias Utilizadas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React** 
+- **TypeScript**
+- **Tailwind**
+- **Shadcn/ui**
+- **React Router**
+- **Formik + Yup**
+- **Axios**
+- **Lucide React**
+- **Sonner**
 
-## React Compiler
+## 📋 Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🔐 Autenticação
+- **Login** - Autenticação com email e senha
+- **Criar Conta** - Registro de novos usuários
+- **Esqueci Minha Senha** - Recuperação de senha via email
+- **Autenticação de Rotas** - Proteção de rotas privadas
 
-## Expanding the ESLint configuration
+### 🎥 Gerenciamento de Filmes
+- **Criar Filmes** - Adicionar novos filmes com todos os detalhes
+- **Editar Filmes** - Modificar informações de filmes existentes
+- **Listar Filmes** - Visualização em grid com paginação e filtros
+- **Visualizar Detalhes** - Página dedicada com informações completas
+- **Excluir Filmes** - Remoção com confirmação no modal
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 🔍 Filtros Avançados
+- **Filtro por Gênero** - Ação, Comédia, Drama, Terror, etc.
+- **Filtro por Duração** - Diferentes faixas de tempo
+- **Filtro por Idioma** - Português, Inglês, Espanhol.
+- **Filtro por Data** - Período de lançamento, podendo escolher um range por data inicial e final.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 📸 Upload de Imagens
+- **Integração com Amazon S3** - Armazenamento seguro de imagens
+- **Preview de Imagens** - Visualização antes do upload
+- **Validação de Arquivos** - Tipos e tamanhos permitidos
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🏗️ Estrutura do Projeto
+
+```
+src/
+├── components/           # Componentes reutilizáveis
+│   ├── ui/              # Componentes base do Shadcn/ui
+│   ├── BackgroundWrapper/
+│   ├── CardMovie/
+│   ├── CreateMovieDrawer/
+│   ├── DeleteMovieModal/
+│   ├── FiltersModal/
+│   ├── Footer/
+│   ├── ForgotPasswordModal/
+│   ├── Header/
+│   └── Pagination/
+├── pages/               # Páginas da aplicação
+│   ├── Home/
+│   ├── Login/
+│   ├── MovieDetails/
+│   └── RegisterAccount/
+├── router/              # Configuração de rotas
+│   ├── private-route.tsx
+│   └── routes.tsx
+├── schemas/             # Schemas de validação (Yup)
+│   ├── create-movie.schema.ts
+│   ├── forgot-password.schema.ts
+│   ├── login.schema.ts
+│   └── register-account.schema.ts
+├── services/            # Serviços e APIs
+│   └── api.ts
+├── types/               # Definições de tipos TypeScript
+│   ├── login-types.ts
+│   ├── movie-types.ts
+│   └── register-account-types.ts
+├── utils/               # Utilitários
+│   ├── masks.ts
+│   ├── movie-options.ts
+│   ├── shad-cn.ts
+│   └── translate-enums.ts
+├── assets/              # Imagens e recursos estáticos
+├── App.tsx             
+├── main.tsx             
+└── index.css          
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🛠️ Instalação e Configuração
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Pré-requisitos
+- **Node.js**: Versão 20.19+ ou 22.12+
+- **npm**: Gerenciador de pacotes
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Passos para Instalação
+
+1. **Clone o repositório**
+```bash
+git clone https://github.com/danilobarros3/frontend-cubos
+cd frontend-cubos
 ```
+
+2. **Instale as dependências**
+```bash
+npm install
+```
+
+3. **Configure as variáveis de ambiente**
+Crie um arquivo `.env` na raiz do projeto:
+```env
+VITE_API_URL=http://localhost:3334
+```
+
+4. **Inicie o servidor de desenvolvimento**
+```bash
+npm run dev
+```
+
+## 🔧 Configuração da API
+
+A aplicação se conecta com uma API NestJS através do arquivo `src/services/api.ts`. A configuração inclui:
+
+- **Interceptadores de Request**: Adiciona automaticamente o token de autenticação
+- **Interceptadores de Response**: Gerencia redirecionamentos em caso de erro 401
+- **Base URL**: Configurável via variável de ambiente
+
+
+## 🔐 Autenticação
+
+O sistema implementa autenticação JWT com:
+- **Login**: Validação de credenciais
+- **Registro**: Criação de nova conta
+- **Recuperação**: Reset de senha via email
+- **Proteção de Rotas**: Middleware para rotas privadas
+- **Local Storage**: Token armazenado no localStorage
+
+## 📄 Licença
+
+Este projeto está sob a licença MIT.
+
+## 👨‍💻 Desenvolvedor
+
+**Danilo Barros** - Desenvolvedor Fullstack
+
+## 🙏 Agradecimentos
+
+Agradeço à **Cubos Academy** pela oportunidade de participar deste processo seletivo e pela chance de demonstrar minhas habilidades técnicas através deste projeto.

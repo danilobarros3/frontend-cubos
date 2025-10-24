@@ -21,7 +21,10 @@ export function formatCurrency(value: number) {
 } 
 
 export function formatDate(date: string) {
-  return new Date(date).toLocaleDateString('pt-BR', {
+  const dateOnly = date.split('T')[0];
+  const [year, month, day] = dateOnly.split('-');
+  
+  return new Date(parseInt(year), parseInt(month) - 1, parseInt(day)).toLocaleDateString('pt-BR', {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',

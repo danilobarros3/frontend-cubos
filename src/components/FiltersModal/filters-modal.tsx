@@ -7,7 +7,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { GENRES } from "@/types/movie-types";
@@ -112,7 +111,7 @@ export function FiltersModal({
               onValueChange={handleGenreChange}
               value={selectedGenre || ""}
             >
-              <SelectTrigger>
+              <SelectTrigger className="bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900 w-full">
                 <SelectValue placeholder="Selecione um gênero" />
               </SelectTrigger>
               <SelectContent>
@@ -131,7 +130,7 @@ export function FiltersModal({
               onValueChange={handleDurationChange}
               value={selectedDuration?.toString() || ""}
             >
-              <SelectTrigger>
+              <SelectTrigger className="bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900 w-full">
                 <SelectValue placeholder="Selecione uma duração" />
               </SelectTrigger>
               <SelectContent>
@@ -150,7 +149,7 @@ export function FiltersModal({
               onValueChange={handleLanguageChange}
               value={selectedLanguage || ""}
             >
-              <SelectTrigger>
+              <SelectTrigger className="bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900 w-full">
                 <SelectValue placeholder="Selecione um idioma" />
               </SelectTrigger>
               <SelectContent>
@@ -163,44 +162,9 @@ export function FiltersModal({
             </Select>
           </div>
 
-          <div className="grid gap-2">
-            <Label htmlFor="vote">Avaliação (0-10)</Label>
-            <Input
-              id="vote"
-              type="number"
-              min="0"
-              max="10"
-              step="0.1"
-              placeholder="Ex: 7.5"
-              value={filters.vote || ""}
-              className="bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900"
-              onChange={(e) =>
-                setFilters({
-                  ...filters,
-                  vote: e.target.value ? parseFloat(e.target.value) : undefined,
-                })
-              }
-            />
-          </div>
 
           <div className="grid gap-2">
-            <Label htmlFor="releaseDate">Data de Lançamento</Label>
-            <Input
-              id="releaseDate"
-              type="date"
-              value={filters.releaseDate || ""}
-              className="bg-mauve-dark-500 border-mauve-dark-600 text-white placeholder:text-mauve-dark-900"
-              onChange={(e) =>
-                setFilters({
-                  ...filters,
-                  releaseDate: e.target.value || undefined,
-                })
-              }
-            />
-          </div>
-
-          <div className="grid gap-2">
-            <Label htmlFor="startDate">Data de Início</Label>
+            <Label htmlFor="startDate">Data de lançamento inicial</Label>
             <Input
               id="startDate"
               type="date"
@@ -216,7 +180,7 @@ export function FiltersModal({
           </div>
 
           <div className="grid gap-2">
-            <Label htmlFor="endDate">Data de Fim</Label>
+            <Label htmlFor="endDate">Data de lançamento final</Label>
             <Input
               id="endDate"
               type="date"
@@ -232,10 +196,10 @@ export function FiltersModal({
           </div>
         </div>
         <div className="flex justify-end gap-2">
-          <Button variant="outline" onClick={handleReset}>
+          <button className="bg-purple-dark-a200 hover:bg-purple-dark-900 text-white cursor-pointer px-5 py-2.5 rounded-[2px] w-full md:w-fit" onClick={handleReset}>
             Limpar
-          </Button>
-          <Button onClick={handleApply}>Aplicar Filtros</Button>
+          </button>
+          <button className="bg-purple-dark-900 hover:bg-purple-dark-800 text-white cursor-pointer px-5 py-2.5 rounded-[2px] w-full md:w-fit" onClick={handleApply}>Aplicar Filtros</button>
         </div>
       </DialogContent>
     </Dialog>

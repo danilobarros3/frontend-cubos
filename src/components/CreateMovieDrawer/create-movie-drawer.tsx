@@ -52,6 +52,11 @@ export function CreateMovieDrawer({
   const [selectedLanguage, setSelectedLanguage] = useState<string>("");
   const [isUploading, setIsUploading] = useState(false);
 
+  const formatDateForInput = (date: string) => {
+    const dateObj = new Date(date);
+    return dateObj.toISOString().split('T')[0];
+  }
+
   useEffect(() => {
     if (isEdit && movie) {
       const editValues = {
@@ -59,7 +64,7 @@ export function CreateMovieDrawer({
         synopsis: movie.synopsis,
         imageFile: null,
         trailerUrl: movie.trailerUrl || "",
-        releaseDate: movie.releaseDate,
+        releaseDate: formatDateForInput(movie.releaseDate),
         duration: movie.duration,
         originalLanguage: movie.originalLanguage,
         budget: movie.budget,
@@ -219,7 +224,7 @@ export function CreateMovieDrawer({
                   onValueChange={handleDurationChange}
                   value={selectedDuration}
                 >
-                  <SelectTrigger className="mt-2 bg-mauve-dark-500 border-mauve-dark-600 text-white">
+                  <SelectTrigger className="w-full md:w-fit mt-2 bg-mauve-dark-500 border-mauve-dark-600 text-white">
                     <SelectValue placeholder="Selecione duração" />
                   </SelectTrigger>
                   <SelectContent className="bg-mauve-dark-500 border-mauve-dark-600">

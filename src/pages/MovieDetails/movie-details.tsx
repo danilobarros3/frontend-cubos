@@ -53,7 +53,7 @@ export function MovieDetails() {
       toast.success("Filme excluído com sucesso!");
       navigate("/home");
     } catch (err) {
-      toast.error("Erro ao excluir filme");
+      toast.error("Erro ao deletar filme");
     } finally {
       setShowDeleteModal(false);
       setDeleting(false);
@@ -122,7 +122,7 @@ export function MovieDetails() {
   return (
     <div className="relative min-h-screen w-full bg-mauve-dark-100 pb-16">
       <div
-        className="h-[603px] w-full bg-cover bg-center"
+        className="hidden lg:block h-[603px] w-full bg-cover bg-center"
         style={{
           background: `linear-gradient(
             -45deg,
@@ -137,7 +137,7 @@ export function MovieDetails() {
       />
 
       <div className="mx-auto max-w-[1322px] px-8">
-        <div className="relative -mt-[600px] flex gap-4 lg:gap-8 flex-col lg:flex-row">
+        <div className="relative lg:-mt-[600px] flex gap-4 lg:gap-8 flex-col lg:flex-row pt-8 lg:pt-0">
           <div className="lg:flex-col gap-4 items-center lg:items-start flex-row justify-center">
             <div className=" flex-col gap-1 hidden lg:flex">
               <h1 className="font-serrat text-[32px] text-mauve-dark-1200">
@@ -150,12 +150,12 @@ export function MovieDetails() {
             <img
               src={movie.imageUrl}
               alt={movie.title}
-              className="max-h-[542px] lg:w-[374px] rounded-[4px] object-cover w-full"
+              className="max-h-[542px] w-full lg:w-[374px] rounded-[4px] object-cover"
             />
           </div>
 
           <div className="flex flex-col lg:flex-row gap-8 items-center md:mt-25">
-            <div className="flex w-full lg:w-[426px] flex-col gap-6">
+            <div className="flex w-full lg:w-[428px] flex-col gap-6">
               <div className="flex flex-col gap-1  lg:hidden">
                 <h1 className="font-serrat text-[32px] text-mauve-dark-1200">
                   {movie.title}
@@ -166,17 +166,17 @@ export function MovieDetails() {
               </div>
               <div className="lg:hidden justify-end gap-2 flex">
                 <button
-                  onClick={() => setShowEditDrawer(true)}
-                  className="bg-purple-dark-900 hover:bg-purple-dark-800 text-white px-5 py-2.5 rounded-[2px]  w-full md:w-fit"
-                >
-                  Editar
-                </button>
-                <button
                   onClick={() => setShowDeleteModal(true)}
                   className="bg-purple-dark-a200 px-5 py-2.5 rounded-[2px] text-mauve-dark-1200 cursor-pointer w-full md:w-fit
                   "
                 >
-                  Excluir
+                  Deletar
+                </button>
+                <button
+                  onClick={() => setShowEditDrawer(true)}
+                  className="bg-purple-dark-900 hover:bg-purple-dark-800 text-white px-5 py-2.5 rounded-[2px]  w-full md:w-fit"
+                >
+                  Editar
                 </button>
               </div>
 
@@ -210,7 +210,7 @@ export function MovieDetails() {
                 onClick={() => setShowDeleteModal(true)}
                 className="bg-purple-dark-a200 px-5 py-2.5 rounded-[2px] text-mauve-dark-1200 cursor-pointer w-full md:w-fit"
               >
-                Excluir
+                Deletar
               </button>
               <button
                 onClick={() => setShowEditDrawer(true)}

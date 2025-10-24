@@ -47,7 +47,6 @@ export function Pagination({
     <div className="flex justify-center gap-3 mt-auto mb-4">
       <Button
         className="bg-purple-dark-900 border-purple-dark-900 text-white hover:bg-purple-dark-900/90 min-h-[44px] min-w-[49px]"
-        size="sm"
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
       >
@@ -58,7 +57,6 @@ export function Pagination({
         <Button
           key={index}
           className="bg-purple-dark-900 border-purple-dark-900 text-white hover:bg-purple-dark-900/90 min-h-[44px] min-w-[49px]"
-          size="sm"
           disabled={pageNumber === currentPage}
           onClick={() =>
             typeof pageNumber === "number" ? onPageChange(pageNumber) : null
@@ -70,7 +68,6 @@ export function Pagination({
 
       <Button
         className="bg-purple-dark-900 border-purple-dark-900 text-white hover:bg-purple-dark-900/90 min-h-[44px] min-w-[49px]"
-        size="sm"
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
       >
