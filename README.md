@@ -20,7 +20,27 @@ Uma aplicação web para gerenciamento de filmes desenvolvida com React, TypeScr
 - **Login** - Autenticação com email e senha
 - **Criar Conta** - Registro de novos usuários
 - **Esqueci Minha Senha** - Recuperação de senha via email
-- **Autenticação de Rotas** - Proteção de rotas privadas
+- **Autenticação de Rotas**
+- Proteção de rotas privadas
+
+## Login - Mobile
+<img width="510" height="936" alt="Screenshot 2025-10-24 at 00 49 46" src="https://github.com/user-attachments/assets/59e3772a-9f19-46cf-bd89-67ad20070563" />
+
+##Login - Desktop
+<img width="2560" height="1080" alt="Screenshot 2025-10-24 at 15 20 12" src="https://github.com/user-attachments/assets/92951ac6-fd20-4ff9-b4ee-8d9a2efa1fd8" />
+
+## Criar conta - Mobile
+<img width="524" height="926" alt="Screenshot 2025-10-24 at 00 50 20" src="https://github.com/user-attachments/assets/89f9220c-22e6-4b7f-a00a-bf07ed9c0a58" />
+
+## Criar conta - Desktop
+<img width="2560" height="1080" alt="Screenshot 2025-10-24 at 15 20 21" src="https://github.com/user-attachments/assets/0ad834f4-700e-45ca-8ed1-9c92e3665412" />
+
+## Reset de senha - Mobile
+<img width="540" height="930" alt="Screenshot 2025-10-24 at 00 50 08" src="https://github.com/user-attachments/assets/5419755a-f143-41cb-8852-5533d7ad0be4" />
+
+## Reset de senha - Desktop
+<img width="2560" height="1080" alt="Screenshot 2025-10-24 at 15 20 34" src="https://github.com/user-attachments/assets/2dd9ba02-6053-4f71-a7de-7e4bb17b6cbe" />
+
 
 ### 🎥 Gerenciamento de Filmes
 - **Criar Filmes** - Adicionar novos filmes com todos os detalhes
@@ -144,4 +164,4 @@ Este projeto está sob a licença MIT.
 
 ## 🙏 Agradecimentos
 
-Agradeço à **Cubos Academy** pela oportunidade de participar deste processo seletivo e pela chance de demonstrar minhas habilidades técnicas através deste projeto.
+Agradeço à **Cubos Tecnologia** pela oportunidade de participar deste processo seletivo e pela chance de demonstrar minhas habilidades técnicas através deste projeto.
